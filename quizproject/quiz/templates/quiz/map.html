@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h1>Наша локация</h1>
+
+<div id="map" style="width: 100%; height: 500px;"></div>
+
+<script src="https://api-maps.yandex.ru/2.1/?apikey={{ api_key }}&lang=ru_RU" type="text/javascript"></script>
+
+<script type="text/javascript">
+    const CENTER = [55.794133, 49.140613];
+    const ZOOM = 17;
+
+    const IMAGE_WIDTH = 65;
+    const IMAGE_HEIGHT = 75;
+    const IMAGE_LAYOUT = 'default#image';
+    const IMAGE_HREF = 'https://cdn-icons-png.flaticon.com/512/684/684908.png';
+    const IMAGE_SIZE = [IMAGE_WIDTH, IMAGE_HEIGHT];
+    const IMAGE_OFFSET = [-IMAGE_WIDTH / 2, -IMAGE_HEIGHT - IMAGE_HEIGHT / 4];
+
+    const BALLOON = {
+        balloonContent: `
+            <div class="balloon">
+                <h4>КНИТУ — Корпус В</h4>
+                <p>📍 ул. Карла Маркса, 72, Казань</p>
+                <address>
+                    <p>📞 Телефон: <a href="tel:+78432319436">+7 (843) 231-94-36</a></p>
+                    <p>🌐 Сайт: <a href="https://www.kstu.ru/" target="_blank">www.kstu.ru</a></p>
+                </address>
+            </div>
+        `,
+    };
+
+    const MARK = {
+        iconLayout: IMAGE_LAYOUT,
+        iconImageHref: IMAGE_HREF,
+        iconImageSize: IMAGE_SIZE,
+        iconImageOffset: IMAGE_OFFSET,
+    };
+
+    const initMap = () => {
+        const map = new ymaps.Map('map', {
+            center: CENTER,
+            zoom: ZOOM,
+            controls: ['zoomControl', 'fullscreenControl'],
+        });
+
+        const placemark = new ymaps.Placemark(CENTER, BALLOON, MARK);
+
+        map.geoObjects.add(placemark);
+
+        placemark.balloon.open();
+    };
+
+    ymaps.ready(initMap);
+</script>
+
+<style>
+    .balloon {
+        font-family: Arial, sans-serif;
+        padding: 5px;
+    }
+    .balloon h4 {
+        margin: 0 0 10px 0;
+        color: #2c3e50;
+    }
+    .balloon address {
+        font-style: normal;
+        margin-top: 10px;
+    }
+    .balloon a {
+        color: #3498db;
+        text-decoration: none;
+    }
+    .balloon a:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}

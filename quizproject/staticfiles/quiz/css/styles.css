@@ -1,0 +1,147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Заголовки */
+h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+h2 {
+    color: #2980b9;
+    margin-bottom: 10px;
+}
+
+/* Меню */
+ul.menu {
+    list-style: none;
+    background: #2c3e50;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+ul.menu li {
+    display: inline;
+    margin-right: 15px;
+}
+
+ul.menu li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 10px;
+    transition: background 0.3s;
+}
+
+ul.menu li a:hover {
+    background: #3498db;
+    border-radius: 3px;
+}
+
+ul.menu li.last {
+    margin-right: 0;
+}
+
+/* Список тестов */
+ul.test-list {
+    list-style: none;
+    padding: 0;
+}
+
+ul.test-list li {
+    background: #f9f9f9;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 4px solid #3498db;
+}
+
+/* Горизонтальная разделительная линия */
+hr {
+    margin: 15px 0;
+    border: none;
+    height: 1px;
+    background: #ddd;
+}
+
+/* Ссылки */
+a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Ссылка "Пройти тест" */
+.test-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 10px;
+    background: #3498db;
+    color: #fff;
+    border-radius: 3px;
+}
+
+.test-link:hover {
+    background: #2980b9;
+    text-decoration: none;
+}
+
+/* Навигационная панель (рубрики) */
+nav {
+    background: #ecf0f1;
+    padding: 10px;
+    margin: 15px 0;
+    text-align: center;
+    border-radius: 5px;
+}
+
+nav a {
+    margin: 0 10px;
+    color: #2c3e50;
+}
+
+nav a:hover {
+    color: #3498db;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    ul.menu li {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+}

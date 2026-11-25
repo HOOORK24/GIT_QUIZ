@@ -1,0 +1,47 @@
+:root {
+    --dark: #3a5670;
+    --blue: #4aa3df;
+}
+
+#header {
+    background: var(--dark) !important;
+}
+
+#header a:link,
+#header a:visited,
+#site-name a {
+    color: white !important;
+}
+
+div.breadcrumbs {
+    background: #4a6a8a !important;
+}
+
+div.breadcrumbs a {
+    color: white !important;
+}
+
+.module h2, .module caption, .inline-group h2 {
+    background: var(--dark) !important;
+    color: white !important;
+}
+
+.button, input[type=submit], .submit-row input {
+    background: var(--blue) !important;
+    border: none !important;
+    color: white !important;
+}
+
+.button:hover, input[type=submit]:hover {
+    background: #2c8bc8 !important;
+}
+
+/* Ссылки вне тёмных панелей — синие */
+a:link, a:visited {
+    color: var(--blue) !important;
+}
+
+/* Ссылки при наведении */
+a:hover {
+    color: #2c8bc8 !important;
+}

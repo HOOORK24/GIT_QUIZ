@@ -1,0 +1,285 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+
+
+.nav-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.nav-menu li {
+    display: inline-block;
+}
+
+.nav-menu li:last-child {
+    margin-left: auto;
+}
+
+.nav-menu a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    padding: 24px 25px;
+    font-size: 16px;
+    line-height: 1;
+}
+
+
+/* Заголовки */
+h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+h2 {
+    color: #2980b9;
+    margin-bottom: 10px;
+}
+
+/* Меню */
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+ul.menu {
+    list-style: none;
+    background: #2c3e50;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+ul.menu li {
+    display: inline;
+    margin-right: 15px;
+}
+
+ul.menu li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 10px;
+    transition: background 0.3s;
+}
+
+ul.menu li a:hover {
+    background: #3498db;
+    border-radius: 3px;
+}
+
+ul.menu li.last {
+    margin-right: 0;
+}
+
+/* Список тестов */
+ul.test-list {
+    list-style: none;
+    padding: 0;
+}
+
+ul.test-list li {
+    background: #f9f9f9;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 4px solid #3498db;
+}
+
+/* Горизонтальная разделительная линия */
+hr {
+    margin: 15px 0;
+    border: none;
+    height: 1px;
+    background: #ddd;
+}
+
+/* Ссылки */
+a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Ссылка "Пройти тест" */
+.test-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 10px;
+    background: #3498db;
+    color: #fff;
+    border-radius: 3px;
+}
+
+.test-link:hover {
+    background: #2980b9;
+    text-decoration: none;
+}
+
+/* Навигационная панель (рубрики) */
+nav {
+    background: #ecf0f1;
+    padding: 10px;
+    margin: 15px 0;
+    text-align: center;
+    border-radius: 5px;
+}
+
+nav a {
+    margin: 0 10px;
+    color: #2c3e50;
+}
+
+nav a:hover {
+    color: #3498db;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    ul.menu li {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+}
+.nav-menu {
+    margin: -20px -20px 0 -20px !important;
+    width: calc(100% + 40px) !important;
+    border-radius: 5px !important;
+    background-color: #2c3e50 !important;
+}
+/* ===== ПРЯМОУГОЛЬНИК С КАТЕГОРИЯМИ (В ОДНУ СТРОКУ) ===== */
+.category-bar {
+    background: #2c3e50;
+    padding: 12px 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.category-list {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+}
+
+.category-list li {
+    margin: 0;
+    padding: 0;
+}
+
+.category-list li a,
+.category-list li.selected {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.category-list li a {
+    background: #34495e;
+    color: white;
+}
+
+.category-list li a:hover {
+    background: #3498db;
+}
+
+.category-list li.selected {
+    background: #3498db;
+    color: white;
+}
+#leftchapters {
+    list-style: none;
+    padding: 0;
+    width: 220px;
+    float: left;
+    margin-right: 20px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+#leftchapters li {
+    border-bottom: 1px solid #eee;
+}
+
+#leftchapters li:last-child {
+    border-bottom: none;
+}
+
+#leftchapters li a,
+#leftchapters li.selected {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+}
+
+#leftchapters li.selected {
+    background: #3498db;
+    color: white;
+}
+
+#leftchapters li a {
+    color: #2c3e50;
+}
+
+#leftchapters li a:hover {
+    background: #e9ecef;
+}
+/* Стили для фото профиля */
+.profile-avatar {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #3F4137;
+    margin-bottom: 20px;
+}
+
+.profile-avatar-small {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+}

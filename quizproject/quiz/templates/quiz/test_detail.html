@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% if post.photo %}
+    <p><img src="{{ post.photo.url }}" alt="{{ post.title }}" width="100"></p>
+{% endif %}
+<h1>{{ post.title }}</h1>
+<p>{{ post.content }}</p>
+
+{% if post.certificate %}
+    <hr>
+    <p><strong>{{ post.certificate.title }}</strong></p>
+{% endif %}
+
+{% if post.tags.all %}
+    <hr>
+    <p>
+        <strong>Теги:</strong>
+        {% for t in post.tags.all %}
+            <a href="{{ t.get_absolute_url }}">{{ t.tag }}</a>{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+    </p>
+{% endif %}
+{% if perms.quiz.change_test %}
+    <p><a href="{% url 'home'  %}">Редактировать тест</a></p>
+{% endif %}
+
+{% endblock %}
