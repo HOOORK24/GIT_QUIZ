@@ -1,24 +1,37 @@
-{% extends 'base.html' %}
-
-{% block content %}
-<h1>{{ title }}</h1>
-
-<ul>
-    {% for p in posts %}
-        <li>
-
-            <h2>{{ p.title }}</h2>
-
-            <p>{{ p.content|truncatewords:15 }}</p>
-            <p class="first">Категория: {{ p.cat.name }}</p>
-            <p> Автор: {{ p.author.username|default:"неизвестен" }}</p>
-            <p >Дата: {{ p.time_update|date:"d-m-Y H:i:s" }}</p>
-            <p><a href="{{ p.get_absolute_url }}">Пройти тест</a></p>
-
-            {% if not forloop.last %}
-            <hr>
-            {% endif %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой проект Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; }
+        .post { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .category { color: #e74c3c; font-weight: bold; }
+        .author { color: #7f8c8d; }
+        a { color: #3498db; text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>Список тестов</h1>
+    <ul>
+        <li class="post">
+            <h2>Тест по Python</h2>
+            <p>Проверьте свои знания основ языка программирования Python. Вопросы разного уровня сложности.</p>
+            <p class="category">Категория: Программирование</p>
+            <p class="author">Автор: admin</p>
+            <p>Дата: 27-11-2026 12:00:00</p>
+            <p><a href="#">Пройти тест</a></p>
         </li>
-    {% endfor %}
-</ul>
-{% endblock %}
+        <li class="post">
+            <h2>Тест по Django</h2>
+            <p>Узнайте, насколько хорошо вы знакомы с популярным веб-фреймворком для создания сайтов.</p>
+            <p class="category">Категория: Веб-разработка</p>
+            <p class="author">Автор: admin</p>
+            <p>Дата: 27-11-2026 12:30:00</p>
+            <p><a href="#">Пройти тест</a></p>
+        </li>
+    </ul>
+</body>
+</html>
